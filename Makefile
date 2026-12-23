@@ -11,7 +11,7 @@ MFB_OBJ = $(addprefix obj/, MiniFB_common.o MiniFB_cpp.o MiniFB_cpu_x86.o MiniFB
 	MiniFB_stretch_sse2.o MiniFB_timer.o MiniFB_utf8.o \
 	MacMiniFB.o OSXWindow.o OSXView.o OSXViewDelegate.o)
 
-LIB_OBJ = obj/glide.o obj/mfb.o $(MFB_OBJ)
+LIB_OBJ = obj/glide.o obj/mfb.o obj/window.o $(MFB_OBJ)
 
 demo: obj/demo.o $(LIB_OBJ)
 	$(CXX) -o $@ $^ $(LIBS)
@@ -32,6 +32,9 @@ obj/%.o: minifb/src/%.cpp | obj
 
 obj/%.o: minifb/src/macos/%.m | obj
 	$(CC) -std=gnu11 $(MFB_FLAGS) -c -o $@ $<
+
+obj/%.o: %.m | obj
+	$(CC) -c -o $@ $<
 
 obj:
 	mkdir -p obj

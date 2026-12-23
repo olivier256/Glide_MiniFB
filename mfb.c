@@ -19,6 +19,8 @@
 static unsigned char vga_memory[WIDTH * HEIGHT];
 unsigned char * const video_buffer = vga_memory;
 
+extern void setOpaqueTitleBar(void);	/* Defini dans window.m */
+
 static struct mfb_window *window;	/* NULL : pas de fenêtre, ou fermée */
 static uint32_t palette[256];
 static uint32_t pixels[WIDTH * HEIGHT];
@@ -163,6 +165,7 @@ void grGlideInit_hook(void) {
 		printf("Could not open window\n");
 		exit(1);
 	}
+	setOpaqueTitleBar();
 	mfb_set_keyboard_callback(window, onKey);
 	mfb_set_char_input_callback(window, onChar);
 	mfb_set_target_fps(screenRate());
