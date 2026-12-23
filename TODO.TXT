@@ -1,0 +1,3 @@
+- [ ] 0001	grDrawTriangle
+- [x] 0003	grBufferClear prend 2.74ms : ce qui est dessiné avant est effacé.
+- [x] 0002	Utiliser memset dans grClearBuffer (GLIDE.C)
